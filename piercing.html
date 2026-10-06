@@ -3,43 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Piercing Booking — NR40 Athens</title>
+  <title>Piercing — NR40 Athens</title>
+  <meta name="description" content="Piercing & tooth gems στο NR40 Athens. Επαγγελματικό piercing με ποιοτικά τιτάνια κοσμήματα στο κέντρο της Αθήνας. Κάνιγγος 27.">
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://js.stripe.com/v3/"></script>
   <style>
-    .cal-embed-wrap { border:1px solid var(--border);background:var(--dark);margin-top:8px;overflow:hidden; }
-    .cal-embed-wrap iframe { width:100%;height:700px;border:none;display:block; }
-    .deposit-notice { background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3);padding:20px 24px;display:flex;align-items:center;gap:16px;margin-top:8px; }
-    .deposit-notice-icon { font-size:1.4rem;color:var(--gold);flex-shrink:0; }
-    .deposit-notice p { font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:var(--gray-light);line-height:1.7;text-transform:uppercase; }
-    .deposit-notice strong { color:var(--gold); }
-
-    /* Steps */
-    .step-section { display:none; }
-    .step-section.active { display:block; }
-    .step-header { background:var(--dark);border:1px solid var(--border);padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px; }
-    .step-num { font-family:'Unbounded',sans-serif;font-size:1.2rem;font-weight:900;color:var(--gold); }
-    .step-label { font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray-light); }
-
-    .stripe-payment-section { background:var(--card);border:1px solid var(--gold);padding:36px;margin-top:24px; }
-    .stripe-section-title { font-family:'Unbounded',sans-serif;font-size:0.88rem;letter-spacing:0.08em;color:var(--gold);margin-bottom:8px;text-transform:uppercase; }
-    .stripe-section-sub { font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;color:var(--gray);text-transform:uppercase;margin-bottom:28px; }
-    #payment-element { margin-bottom:24px; }
-    #stripe-pay-btn { width:100%;font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;background:var(--gold);color:var(--black);border:none;padding:20px;cursor:pointer;font-weight:700;transition:background 0.2s; }
-    #stripe-pay-btn:hover:not(:disabled) { background:var(--gold-light); }
-    #stripe-pay-btn:disabled { opacity:0.6;cursor:not-allowed; }
-    #stripe-pay-btn .btn-text { display:block; }
-    #stripe-pay-btn .btn-spinner { display:none;width:16px;height:16px;border:2px solid rgba(0,0,0,0.3);border-top-color:var(--black);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto; }
-    #stripe-pay-btn.loading .btn-text { display:none; }
-    #stripe-pay-btn.loading .btn-spinner { display:block; }
-    #stripe-error { color:var(--red);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.08em;margin-top:12px;min-height:18px; }
-    .booking-success { display:none;background:rgba(39,174,96,0.08);border:1px solid var(--green);padding:40px;text-align:center;margin-top:24px; }
-    .booking-success.visible { display:block; }
-    .booking-success h3 { font-family:'Unbounded',sans-serif;font-size:0.9rem;letter-spacing:0.08em;color:var(--green);margin-bottom:12px; }
-    .booking-success p { color:var(--gray-light);font-size:1.05rem; }
-    .form-input.invalid { border-color:var(--red)!important; }
-    .form-input.valid { border-color:rgba(39,174,96,0.5)!important; }
-    .calendly-confirmed-badge { background:rgba(39,174,96,0.1);border:1px solid var(--green);padding:14px 20px;font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--green);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px; }
+    .price-row { display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid var(--border); }
+    .price-row:last-of-type { border-bottom:none; }
+    .price-name { color:var(--gray-light);font-size:0.95rem; }
+    .price-val { font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.08em;color:var(--gold);white-space:nowrap; }
+    .price-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));column-gap:48px; }
+    .page-header p { font-style:normal !important; }
   </style>
 </head>
 <body>
@@ -67,105 +40,41 @@
 
 <header class="page-header" data-title="PIERCING">
   <div class="container">
-    <span class="label" data-gr="Κράτηση Piercing" data-en="Book Piercing">Κράτηση Piercing</span>
-    <h1 class="heading" style="font-size:clamp(2.2rem,5vw,4rem);margin-bottom:20px;" data-gr="Piercing Ραντεβού" data-en="Piercing Appointment">Piercing <em>Ραντεβού</em></h1>
+    <span class="label" data-gr="NR40 Urban Arts" data-en="NR40 Urban Arts">NR40 Urban Arts</span>
+    <h1 class="heading" style="font-size:clamp(2.2rem,5vw,4rem);margin-bottom:20px;" data-gr="Piercing & Tooth Gems" data-en="Piercing & Tooth Gems">Piercing & Tooth Gems</h1>
     <div class="gold-rule"></div>
-    <p style="color:var(--gray-light);max-width:480px;" data-gr="Επέλεξε πρώτα ημερομηνία, μετά πλήρωσε προκαταβολή €12.50." data-en="First select a date, then pay the €12.50 deposit.">Επέλεξε πρώτα ημερομηνία, μετά πλήρωσε προκαταβολή €12.50.</p>
+    <p style="color:var(--gray-light);max-width:480px;" data-gr="Για ραντεβού κάλεσέ μας ή στείλε μας email — θα χαρούμε να σε εξυπηρετήσουμε." data-en="Call us or send us an email to book your appointment — we'll be happy to help.">Για ραντεβού κάλεσέ μας ή στείλε μας email.</p>
   </div>
 </header>
 
 <div class="container">
   <div class="split-layout">
     <div>
-
-      <!-- STEP 1: Details + Calendly -->
-      <div class="step-section active" id="step1">
-        <div class="step-header">
-          <span class="step-num">1</span>
-          <span class="step-label" data-gr="Συμπλήρωσε στοιχεία & επέλεξε ημερομηνία" data-en="Fill details & select date">Συμπλήρωσε στοιχεία & επέλεξε ημερομηνία</span>
-        </div>
-        <div class="form-wrap">
-          <form id="piercingForm" novalidate>
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label class="form-label" for="fullName" data-gr="Ονοματεπώνυμο *" data-en="Full Name *">Ονοματεπώνυμο *</label>
-                <input class="form-input" type="text" id="fullName" required data-ph-gr="π.χ. Νίκος Παπαδόπουλος" data-ph-en="e.g. Nikos Papadopoulos" placeholder="π.χ. Νίκος Παπαδόπουλος">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="phone" data-gr="Τηλέφωνο *" data-en="Phone *">Τηλέφωνο *</label>
-                <input class="form-input" type="tel" id="phone" required inputmode="tel" autocomplete="tel" data-ph-gr="π.χ. 6912345678" data-ph-en="e.g. +30 6912345678" placeholder="π.χ. 6912345678">
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="email" data-gr="Email *" data-en="Email *">Email *</label>
-              <input class="form-input" type="email" id="email" required placeholder="your@email.com" inputmode="email" autocomplete="email">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="piercingType" data-gr="Τύπος Piercing *" data-en="Piercing Type *">Τύπος Piercing *</label>
-              <select class="form-select" id="piercingType" required>
-                <option value="" disabled selected data-gr="Επέλεξε τύπο" data-en="Select type">Επέλεξε τύπο</option>
-                <option value="Tooth Gem">Tooth Gem</option>
-                <option value="Ear - Earlobe" data-gr="Αυτί — Λοβός (€20)" data-en="Ear — Earlobe (€20)">Αυτί — Λοβός (€20)</option>
-                <option value="Ear - Helix / Forward Helix" data-gr="Αυτί — Helix / Forward Helix (€30)" data-en="Ear — Helix / Forward Helix (€30)">Αυτί — Helix / Forward Helix (€30)</option>
-                <option value="Ear - Conch / Tragus" data-gr="Αυτί — Conch / Tragus (€30)" data-en="Ear — Conch / Tragus (€30)">Αυτί — Conch / Tragus (€30)</option>
-                <option value="Ear - Rook / Daith / Anti-Tragus" data-gr="Αυτί — Rook / Daith / Anti-Tragus (€40)" data-en="Ear — Rook / Daith / Anti-Tragus (€40)">Αυτί — Rook / Daith / Anti-Tragus (€40)</option>
-                <option value="Ear - Industrial" data-gr="Αυτί — Industrial (€40)" data-en="Ear — Industrial (€40)">Αυτί — Industrial (€40)</option>
-                <option value="Nose - Nostril / Septum" data-gr="Μύτη — Nostril / Septum (€30)" data-en="Nose — Nostril / Septum (€30)">Μύτη — Nostril / Septum (€30)</option>
-                <option value="Eyebrow" data-gr="Φρύδι (€35)" data-en="Eyebrow (€35)">Φρύδι (€35)</option>
-                <option value="Bridge" data-gr="Bridge (€45)" data-en="Bridge (€45)">Bridge (€45)</option>
-                <option value="Lip / Web / Smiley" data-gr="Χείλος / Web / Smiley (€30)" data-en="Lip / Web / Smiley (€30)">Χείλος / Web / Smiley (€30)</option>
-                <option value="Tongue" data-gr="Γλώσσα (€40)" data-en="Tongue (€40)">Γλώσσα (€40)</option>
-                <option value="Dahlias" data-gr="Dahlias (€80)" data-en="Dahlias (€80)">Dahlias (€80)</option>
-                <option value="Navel" data-gr="Αφαλός (€40)" data-en="Navel (€40)">Αφαλός (€40)</option>
-                <option value="Nipple Single" data-gr="Θηλή — Μονή (€50)" data-en="Nipple — Single (€50)">Θηλή — Μονή (€50)</option>
-                <option value="Nipples Pair" data-gr="Θηλές — Ζεύγος (€90)" data-en="Nipples — Pair (€90)">Θηλές — Ζεύγος (€90)</option>
-                <option value="Other" data-gr="Άλλο" data-en="Other">Άλλο</option>
-              </select>
-              <p class="form-hint" data-gr="Τιμές δεν περιλαμβάνουν ΦΠΑ 24%. Περιλαμβάνεται βασικό τιτάνιο κόσμημα." data-en="Prices exclude 24% VAT. Basic titanium jewelry included.">Τιμές δεν περιλαμβάνουν ΦΠΑ 24%. Περιλαμβάνεται βασικό τιτάνιο κόσμημα.</p>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="message" data-gr="Σημειώσεις" data-en="Notes">Σημειώσεις</label>
-              <textarea class="form-textarea" id="message" data-ph-gr="Οποιεσδήποτε επιπλέον πληροφορίες..." data-ph-en="Any additional information..." placeholder="Οποιεσδήποτε επιπλέον πληροφορίες..." style="min-height:80px;"></textarea>
-            </div>
-            <div id="formAlert" class="alert"></div>
-          </form>
-
-          <!-- Calendly embed (always visible) -->
-          <div class="form-group" style="margin-top:24px;">
-            <label class="form-label" data-gr="Επέλεξε Ημερομηνία & Ώρα *" data-en="Select Date & Time *">Επέλεξε Ημερομηνία & Ώρα *</label>
-            <div class="cal-embed-wrap">
-              <iframe src="https://calendly.com/nr40athens-info/30min?background_color=0f0f0f&text_color=f0ece4&primary_color=c9a84c&hide_event_type_details=1&hide_gdpr_banner=1" id="calendlyIframe" title="Book piercing appointment" loading="lazy"></iframe>
-            </div>
-            <p class="form-hint" data-gr="Αφού επιλέξεις ημερομηνία και ολοκληρώσεις στο Calendly, θα εμφανιστεί η πληρωμή προκαταβολής." data-en="After selecting a date and completing on Calendly, the deposit payment will appear.">Αφού επιλέξεις ημερομηνία, θα εμφανιστεί η πληρωμή προκαταβολής.</p>
+      <div class="info-card">
+        <div class="info-card-title" data-gr="Υπηρεσίες & Τιμές" data-en="Services & Prices">Υπηρεσίες & Τιμές</div>
+        <div class="price-grid">
+          <div>
+            <div class="price-row"><span class="price-name" data-gr="Tooth Gems" data-en="Tooth Gems">Tooth Gems</span><span class="price-val" data-gr="κατόπιν επικοινωνίας" data-en="on request">κατόπιν επικοινωνίας</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Αυτί — Λοβός" data-en="Ear — Earlobe">Αυτί — Λοβός</span><span class="price-val">€20</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Αυτί — Helix / Forward Helix" data-en="Ear — Helix / Forward Helix">Αυτί — Helix / Forward Helix</span><span class="price-val">€30</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Αυτί — Conch / Tragus" data-en="Ear — Conch / Tragus">Αυτί — Conch / Tragus</span><span class="price-val">€30</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Αυτί — Rook / Daith / Anti-Tragus" data-en="Ear — Rook / Daith / Anti-Tragus">Αυτί — Rook / Daith / Anti-Tragus</span><span class="price-val">€40</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Αυτί — Industrial" data-en="Ear — Industrial">Αυτί — Industrial</span><span class="price-val">€40</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Μύτη — Nostril / Septum" data-en="Nose — Nostril / Septum">Μύτη — Nostril / Septum</span><span class="price-val">€30</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Φρύδι" data-en="Eyebrow">Φρύδι</span><span class="price-val">€35</span></div>
+          </div>
+          <div>
+            <div class="price-row"><span class="price-name">Bridge</span><span class="price-val">€45</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Χείλος / Web / Smiley" data-en="Lip / Web / Smiley">Χείλος / Web / Smiley</span><span class="price-val">€30</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Γλώσσα" data-en="Tongue">Γλώσσα</span><span class="price-val">€40</span></div>
+            <div class="price-row"><span class="price-name">Dahlias</span><span class="price-val">€80</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Αφαλός" data-en="Navel">Αφαλός</span><span class="price-val">€40</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Θηλή — Μονή" data-en="Nipple — Single">Θηλή — Μονή</span><span class="price-val">€50</span></div>
+            <div class="price-row"><span class="price-name" data-gr="Θηλές — Ζεύγος" data-en="Nipples — Pair">Θηλές — Ζεύγος</span><span class="price-val">€90</span></div>
           </div>
         </div>
+        <p class="form-hint" style="margin-top:16px;" data-gr="Τιμές δεν περιλαμβάνουν ΦΠΑ 24%. Περιλαμβάνεται βασικό τιτάνιο κόσμημα." data-en="Prices exclude 24% VAT. Basic titanium jewelry included.">Τιμές δεν περιλαμβάνουν ΦΠΑ 24%. Περιλαμβάνεται βασικό τιτάνιο κόσμημα.</p>
       </div>
-
-      <!-- STEP 2: Payment (shown after Calendly) -->
-      <div class="step-section" id="step2">
-        <div class="step-header">
-          <span class="step-num">2</span>
-          <span class="step-label" data-gr="Πληρωμή Προκαταβολής €12.50" data-en="Pay €12.50 Deposit">Πληρωμή Προκαταβολής €12.50</span>
-        </div>
-        <div id="calendlyConfirmedBadge" class="calendly-confirmed-badge" style="display:none;" data-gr="✓ Ραντεβού επιβεβαιώθηκε στο Calendly. Ολοκλήρωσε την πληρωμή." data-en="✓ Appointment confirmed on Calendly. Complete your payment.">✓ Ραντεβού επιβεβαιώθηκε στο Calendly. Ολοκλήρωσε την πληρωμή.</div>
-        <div class="stripe-payment-section">
-          <div class="stripe-section-title" data-gr="Πληρωμή Προκαταβολής" data-en="Pay Deposit">Πληρωμή Προκαταβολής</div>
-          <div class="stripe-section-sub" data-gr="Ασφαλής πληρωμή €12.50 — powered by Stripe" data-en="Secure €12.50 payment — powered by Stripe">Ασφαλής πληρωμή €12.50 — powered by Stripe</div>
-          <div id="payment-element"></div>
-          <div id="stripe-error"></div>
-          <button id="stripe-pay-btn" type="button">
-            <span class="btn-text" data-gr="Πλήρωσε €12.50 →" data-en="Pay €12.50 →">Πλήρωσε €12.50 →</span>
-            <span class="btn-spinner"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Success -->
-      <div class="booking-success" id="bookingSuccess">
-        <h3 data-gr="✓ Κράτηση & Πληρωμή Επιβεβαιώθηκαν!" data-en="✓ Booking & Payment Confirmed!">✓ Κράτηση & Πληρωμή Επιβεβαιώθηκαν!</h3>
-        <p data-gr="Η κράτησή σου καταχωρήθηκε και η προκαταβολή πληρώθηκε. Θα επικοινωνήσουμε σύντομα." data-en="Your booking is confirmed and the deposit has been paid. We will be in touch shortly.">Η κράτησή σου καταχωρήθηκε και η προκαταβολή πληρώθηκε.</p>
-      </div>
-
     </div>
 
     <div class="sidebar">
@@ -177,9 +86,13 @@
       <div class="info-card">
         <div class="info-card-title" data-gr="Πληροφορίες Piercing" data-en="Piercing Info">Πληροφορίες Piercing</div>
         <div class="info-row"><span class="info-icon" style="color:var(--gold);">▸</span><span data-gr="Καλλιτέχνης: Storm" data-en="Artist: Storm">Καλλιτέχνης: Storm</span></div>
-        <div class="info-row"><span class="info-icon" style="color:var(--gold);">▸</span><span data-gr="Προκαταβολή €12.50 για κάθε κράτηση" data-en="€12.50 deposit for all bookings">Προκαταβολή €12.50 για κάθε κράτηση</span></div>
         <div class="info-row"><span class="info-icon" style="color:var(--gold);">▸</span><span data-gr="Ελάχιστη ηλικία: 18 ετών" data-en="Minimum age: 18 years">Ελάχιστη ηλικία: 18 ετών</span></div>
-        <div class="info-row"><span class="info-icon" style="color:var(--gold);">▸</span><span data-gr="Επιλογή ημερομηνίας online" data-en="Date selection online">Επιλογή ημερομηνίας online</span></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-title" data-gr="Κράτηση Ραντεβού" data-en="Book an Appointment">Κράτηση Ραντεβού</div>
+        <div class="info-row" style="margin-bottom:16px;"><span class="info-icon" style="color:var(--gold);">▸</span><span data-gr="Για ραντεβού κάλεσέ μας ή στείλε μας email" data-en="Call us or send us an email to book">Για ραντεβού κάλεσέ μας ή στείλε μας email</span></div>
+        <a href="tel:+302103806408" class="btn btn-gold btn-sm btn-full">+30 210 380 6408</a>
+        <a href="mailto:nr40ath@gmail.com" class="btn btn-ghost btn-sm btn-full" style="margin-top:10px;">nr40ath@gmail.com</a>
       </div>
     </div>
   </div>
@@ -255,130 +168,5 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script>
-  const STRIPE_PUBLISHABLE_KEY = 'pk_test_YOUR_PUBLISHABLE_KEY';
-  let stripe = null;
-  let stripeElements = null;
-  let calendlyBooked = false;
-
-  const phoneInput = document.getElementById('phone');
-  phoneInput.addEventListener('input', function() {
-    let v = this.value.replace(/[^\d+]/g,'');
-    v = v.charAt(0) + v.slice(1).replace(/\+/g,'');
-    this.value = v;
-    const digits = v.replace('+','');
-    this.classList.toggle('invalid', v.length > 0 && digits.length < 7);
-    this.classList.toggle('valid', digits.length >= 7);
-  });
-
-  const emailInput = document.getElementById('email');
-  const isValidEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  emailInput.addEventListener('blur', function() {
-    if (!this.value) return;
-    this.classList.toggle('invalid', !isValidEmail(this.value));
-    this.classList.toggle('valid', isValidEmail(this.value));
-  });
-  emailInput.addEventListener('input', function() {
-    this.classList.remove('invalid');
-    this.classList.toggle('valid', isValidEmail(this.value));
-  });
-
-  // Update Calendly URL with user's name/email for pre-fill
-  function updateCalendlyUrl() {
-    const name  = document.getElementById('fullName').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const base  = 'https://calendly.com/nr40athens-info/30min';
-    const params = new URLSearchParams({
-      background_color:'0f0f0f', text_color:'f0ece4', primary_color:'c9a84c',
-      hide_event_type_details:'1', hide_gdpr_banner:'1',
-      name: name || '', email: email || '',
-    });
-    document.getElementById('calendlyIframe').src = base + '?' + params.toString();
-  }
-  document.getElementById('fullName').addEventListener('change', updateCalendlyUrl);
-  document.getElementById('email').addEventListener('change', updateCalendlyUrl);
-
-  // Listen for Calendly booking completion
-  window.addEventListener('message', async function(e) {
-    if (e.data && e.data.event === 'calendly.event_scheduled') {
-      // Validate form first
-      const phoneDigits = phoneInput.value.replace('+','');
-      if (!document.getElementById('fullName').value.trim()) {
-        return showAlert('formAlert','error','✕ Συμπλήρωσε το ονοματεπώνυμό σου.','✕ Please fill in your full name.');
-      }
-      if (phoneDigits.length < 7) {
-        return showAlert('formAlert','error','✕ Εισάγετε έγκυρο τηλέφωνο.','✕ Please enter a valid phone number.');
-      }
-      if (!isValidEmail(emailInput.value.trim())) {
-        return showAlert('formAlert','error','✕ Εισάγετε έγκυρο email.','✕ Please enter a valid email.');
-      }
-      if (!document.getElementById('piercingType').value) {
-        return showAlert('formAlert','error','✕ Επέλεξε τύπο piercing.','✕ Please select a piercing type.');
-      }
-
-      calendlyBooked = true;
-
-      // Initialize Stripe and show step 2
-      try {
-        const data = await apiPost('/api/payment/create-intent', {});
-        if (!data.clientSecret) throw new Error('No client secret');
-        if (!stripe) stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
-        stripeElements = stripe.elements({
-          clientSecret: data.clientSecret,
-          appearance: {
-            theme: 'night',
-            variables: { colorPrimary:'#c9a84c', colorBackground:'#141414', colorText:'#f0ece4', colorDanger:'#c0392b', fontFamily:'Space Mono, monospace', borderRadius:'0px' }
-          }
-        });
-        stripeElements.create('payment', { layout: 'tabs' }).mount('#payment-element');
-
-        // Show step 2
-        document.getElementById('step1').classList.remove('active');
-        document.getElementById('step2').classList.add('active');
-        const badge = document.getElementById('calendlyConfirmedBadge');
-        badge.style.display = 'block';
-        applyLang();
-        document.getElementById('step2').scrollIntoView({ behavior:'smooth', block:'start' });
-      } catch(err) {
-        showAlert('formAlert','error','✕ Σφάλμα σύνδεσης. Δοκίμασε ξανά.','✕ Connection error. Please try again.');
-      }
-    }
-  });
-
-  document.getElementById('stripe-pay-btn').addEventListener('click', async function() {
-    const errEl = document.getElementById('stripe-error');
-    errEl.textContent = '';
-    this.classList.add('loading'); this.disabled = true;
-    try {
-      const { error, paymentIntent } = await stripe.confirmPayment({
-        elements: stripeElements,
-        confirmParams: { return_url: window.location.href },
-        redirect: 'if_required',
-      });
-      if (error) { errEl.textContent = error.message; this.classList.remove('loading'); this.disabled = false; return; }
-      if (paymentIntent && paymentIntent.status === 'succeeded') {
-        const fd = new FormData();
-        fd.append('fullName', document.getElementById('fullName').value.trim());
-        fd.append('phone', phoneInput.value.trim());
-        fd.append('email', emailInput.value.trim());
-        fd.append('piercingType', document.getElementById('piercingType').value);
-        fd.append('artist', 'Storm');
-        fd.append('service', 'Piercing');
-        fd.append('message', document.getElementById('message').value.trim());
-        fd.append('depositAmount', '12.50');
-        fd.append('paymentIntentId', paymentIntent.id);
-        await apiPostForm('/api/booking', fd);
-        document.getElementById('step2').classList.remove('active');
-        document.getElementById('bookingSuccess').classList.add('visible');
-        document.getElementById('bookingSuccess').scrollIntoView({ behavior:'smooth', block:'center' });
-        applyLang();
-      }
-    } catch(err) {
-      const l = localStorage.getItem('lang') || 'gr';
-      errEl.textContent = l === 'en' ? 'Payment failed. Please try again.' : 'Αποτυχία πληρωμής. Δοκίμασε ξανά.';
-      this.classList.remove('loading'); this.disabled = false;
-    }
-  });
-</script>
 </body>
 </html>
