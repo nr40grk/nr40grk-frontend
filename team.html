@@ -431,7 +431,7 @@
   emailInput.addEventListener('blur', function() { if (!this.value) return; this.classList.toggle('invalid', !isValidEmail(this.value)); this.classList.toggle('valid', isValidEmail(this.value)); });
   emailInput.addEventListener('input', function() { this.classList.remove('invalid'); this.classList.toggle('valid', isValidEmail(this.value)); });
   document.getElementById('fileInput').addEventListener('change', function() { Array.from(this.files).forEach(f => { if (selectedFiles.length < 5) selectedFiles.push(f); }); renderFiles(); this.value = ''; });
-  function renderFiles() { const list = document.getElementById('fileList'); list.innerHTML = ''; selectedFiles.forEach((f,i) => { const c = document.createElement('div'); c.className = 'file-chip'; c.innerHTML = '<span>' + escapeHtml(f.name) + ' <span style="color:var(--gray);font-size:0.8em;">(' + (f.size/1024).toFixed(0) + 'kb)</span></span><button type="button" onclick="removeFile(' + i + ')">✕</button>'; list.appendChild(c); }); }
+  function renderFiles() { const list = document.getElementById('fileList'); list.innerHTML = ''; selectedFiles.forEach((f,i) => { const c = document.createElement('div'); c.className = 'file-chip'; c.innerHTML = '<span>' + escapeHtml(f.name) + ' <span style="color:var(--gray);font-size:0.8em;">(' + (f.size/1024).toFixed(0) + 'kb)</span></span><button type="button" class="file-remove-btn">✕</button>'; c.querySelector('.file-remove-btn').addEventListener('click', function() { removeFile(i); }); list.appendChild(c); }); }
   function removeFile(i) { selectedFiles.splice(i,1); renderFiles(); }
   document.getElementById('bookingForm').addEventListener('submit', async function(e) {
     e.preventDefault();
