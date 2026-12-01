@@ -175,9 +175,9 @@
     }
     try {
       const a = await apiGet('/api/artists/' + id);
-      photos = a.photos || [];
+      photos = (a.photos || []).map(p => ({ ...p, url: safeHttpsUrl(p.url) })).filter(p => p.url);
       document.title = a.name + ' — NR40';
-      const coverUrl = a.profilePhoto?.url || photos[0]?.url || '';
+      const coverUrl = safeHttpsUrl(a.profilePhoto?.url || photos[0]?.url || '');
 
       // Fetch testimonials
       let testimonials = [];
@@ -190,8 +190,8 @@
         const cards = testimonials.map(t =>
           '<div class="testimonial-card">' +
           (t.rating ? '<div class="testimonial-rating">' + stars(t.rating) + '</div>' : '') +
-          '<div class="testimonial-text">' + t.text + '</div>' +
-          '<div class="testimonial-author">— ' + t.clientName + '</div>' +
+          '<div class="testimonial-text">' + escapeHtml(t.text) + '</div>' +
+          '<div class="testimonial-author">— ' + escapeHtml(t.clientName) + '</div>' +
           '</div>'
         ).join('');
         testimonialsHtml =
@@ -201,14 +201,17 @@
           '</div>';
       }
 
+      const artistName = escapeHtml(a.name);
+      const roleText = escapeHtml(a.role[lang] || a.role.gr);
+      const bioText = escapeHtml(a.bio[lang] || a.bio.gr);
       content.innerHTML =
         '<div class="artist-hero">' +
-        (coverUrl ? '<img class="artist-hero-img" src="' + coverUrl + '" alt="' + a.name + '">' : '<div class="artist-hero-placeholder">📷</div>') +
+        (coverUrl ? '<img class="artist-hero-img" src="' + escapeHtml(coverUrl) + '" alt="' + artistName + '">' : '<div class="artist-hero-placeholder">📷</div>') +
         '<div class="artist-hero-info">' +
-        '<div class="artist-hero-name">' + a.name + '</div>' +
-        '<div class="artist-hero-role">' + (a.role[lang] || a.role.gr) + '</div>' +
+        '<div class="artist-hero-name">' + artistName + '</div>' +
+        '<div class="artist-hero-role">' + roleText + '</div>' +
         '<div class="gold-rule"></div>' +
-        '<div class="artist-hero-bio">' + (a.bio[lang] || a.bio.gr) + '</div>' +
+        '<div class="artist-hero-bio">' + bioText + '</div>' +
         '<a href="team.html#book" class="submit-btn" style="display:inline-block;text-decoration:none;padding:14px 32px;" data-gr="Κλείσε Ραντεβού" data-en="Book Now">Κλείσε Ραντεβού</a>' +
         '</div></div>' +
         testimonialsHtml +
@@ -220,20 +223,20 @@
       } else {
         photos.forEach(function(p, i) {
           const item = document.createElement('div'); item.className = 'portfolio-item';
-          item.innerHTML = '<img src="' + p.url + '" alt="' + a.name + ' work ' + (i+1) + '" loading="lazy">';
+          item.innerHTML = '<img src="' + escapeHtml(p.url) + '" alt="' + artistName + ' work ' + (i+1) + '" loading="lazy">';
           item.addEventListener('click', function() { openZoom(i); });
           grid.appendChild(item);
         });
       }
       applyLang();
     } catch (err) {
-      content.innerHTML = '<div class="error-state"><p style="color:var(--red);">' + err.message + '</p><a href="team.html" style="color:var(--gold);margin-top:20px;display:block;">← Back to Artists</a></div>';
+      content.innerHTML = '<div class="error-state"><p style="color:var(--red);">' + escapeHtml(err.message) + '</p><a href="team.html" style="color:var(--gold);margin-top:20px;display:block;">← Back to Artists</a></div>';
     }
   }
 
-  function openZoom(idx) { zoomIdx = idx; document.getElementById('zoomImg').src = photos[zoomIdx].url; document.getElementById('zoomOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function openZoom(idx) { zoomIdx = idx; document.getElementById('zoomImg').src = safeHttpsUrl(photos[zoomIdx].url); document.getElementById('zoomOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
   function closeZoom() { document.getElementById('zoomOverlay').classList.remove('open'); document.body.style.overflow = ''; }
-  function zoomNav(dir) { zoomIdx = (zoomIdx + dir + photos.length) % photos.length; document.getElementById('zoomImg').src = photos[zoomIdx].url; }
+  function zoomNav(dir) { zoomIdx = (zoomIdx + dir + photos.length) % photos.length; document.getElementById('zoomImg').src = safeHttpsUrl(photos[zoomIdx].url); }
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeZoom(); if (e.key === 'ArrowLeft') zoomNav(-1); if (e.key === 'ArrowRight') zoomNav(1); });
   function onLangChange() { loadArtist(); }
   loadArtist();

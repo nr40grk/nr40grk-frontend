@@ -273,7 +273,7 @@
   });
   function renderFiles() {
     const list = document.getElementById('fileList'); list.innerHTML = '';
-    selectedFiles.forEach((f,i) => { const c = document.createElement('div'); c.className = 'file-chip'; c.innerHTML = '<span>' + f.name + ' <span style="color:var(--gray);font-size:0.8em;">(' + (f.size/1024).toFixed(0) + 'kb)</span></span><button type="button" onclick="removeFile(' + i + ')">✕</button>'; list.appendChild(c); });
+    selectedFiles.forEach((f,i) => { const c = document.createElement('div'); c.className = 'file-chip'; c.innerHTML = '<span>' + escapeHtml(f.name) + ' <span style="color:var(--gray);font-size:0.8em;">(' + (f.size/1024).toFixed(0) + 'kb)</span></span><button type="button" onclick="removeFile(' + i + ')">✕</button>'; list.appendChild(c); });
   }
   function removeFile(i) { selectedFiles.splice(i,1); renderFiles(); }
 

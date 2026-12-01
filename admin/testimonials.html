@@ -245,25 +245,27 @@
       grid.innerHTML = '';
       artistsCache.forEach(a => {
         const card = document.createElement('div'); card.className = 'artist-pick-card';
-        const cover = a.profilePhoto?.url || a.photos?.[0]?.url || '';
+        const cover = safeHttpsUrl(a.profilePhoto?.url || a.photos?.[0]?.url || '');
         const count = counts[a._id] || 0;
+        const name = escapeHtml(a.name);
+        const role = escapeHtml(a.role?.en || '');
         card.innerHTML =
-          (cover ? '<img class="artist-pick-img" src="' + cover + '" alt="' + a.name + '" loading="lazy">' : '<div style="width:100%;aspect-ratio:3/2;background:var(--dark);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--border);">📷</div>') +
+          (cover ? '<img class="artist-pick-img" src="' + escapeHtml(cover) + '" alt="' + name + '" loading="lazy">' : '<div style="width:100%;aspect-ratio:3/2;background:var(--dark);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--border);">📷</div>') +
           '<div class="artist-pick-body">' +
-          '<div class="artist-pick-name">' + a.name + '</div>' +
-          '<div class="artist-pick-role">' + (a.role?.en || '') + '</div>' +
+          '<div class="artist-pick-name">' + name + '</div>' +
+          '<div class="artist-pick-role">' + role + '</div>' +
           '<div class="artist-pick-count">' + count + ' testimonial' + (count !== 1 ? 's' : '') + '</div>' +
           '</div>';
         card.addEventListener('click', () => selectArtist(a));
         grid.appendChild(card);
       });
-    } catch(err) { grid.innerHTML = '<div style="color:var(--red);padding:40px;grid-column:1/-1;">' + err.message + '</div>'; }
+    } catch(err) { grid.innerHTML = '<div style="color:var(--red);padding:40px;grid-column:1/-1;">' + escapeHtml(err.message) + '</div>'; }
   }
 
   function selectArtist(artist) {
     selectedArtist = artist;
     // Update bar
-    const cover = artist.profilePhoto?.url || artist.photos?.[0]?.url || '';
+    const cover = safeHttpsUrl(artist.profilePhoto?.url || artist.photos?.[0]?.url || '');
     document.getElementById('selArtistImg').src = cover;
     document.getElementById('selArtistName').textContent = artist.name;
     document.getElementById('selArtistRole').textContent = artist.role?.en || '';
@@ -299,19 +301,21 @@
         const item = document.createElement('div'); item.className = 'testimonial-item';
         item.innerHTML =
           '<div class="testimonial-item-body">' +
-          '<div class="testimonial-item-text">' + t.text + '</div>' +
+          '<div class="testimonial-item-text">' + escapeHtml(t.text) + '</div>' +
           '<div class="testimonial-item-meta">' +
-          '<span class="testimonial-item-author">— ' + t.clientName + '</span>' +
+          '<span class="testimonial-item-author">— ' + escapeHtml(t.clientName) + '</span>' +
           (t.rating ? '<span class="testimonial-item-rating">' + stars(t.rating) + '</span>' : '') +
           '</div></div>' +
           '<div class="testimonial-item-actions">' +
           '<div style="display:flex;flex-direction:column;gap:8px;">' +
-          '<button class="btn btn-ghost btn-sm" onclick=\'openEditModal(' + JSON.stringify(t).replace(/'/g,"&apos;") + ')\'>✏️</button>' +
-          '<button class="btn btn-danger btn-sm" onclick="deleteTestimonial(\'' + t._id + '\')">✕</button>' +
+          '<button class="btn btn-ghost btn-sm testimonial-edit-btn">✏️</button>' +
+          '<button class="btn btn-danger btn-sm testimonial-delete-btn">✕</button>' +
           '</div></div>';
+        item.querySelector('.testimonial-edit-btn').addEventListener('click', () => openEditModal(t));
+        item.querySelector('.testimonial-delete-btn').addEventListener('click', () => deleteTestimonial(t._id));
         list.appendChild(item);
       });
-    } catch(err) { list.innerHTML = '<div style="color:var(--red);padding:20px;">' + err.message + '</div>'; }
+    } catch(err) { list.innerHTML = '<div style="color:var(--red);padding:20px;">' + escapeHtml(err.message) + '</div>'; }
   }
 
   async function addTestimonial() {

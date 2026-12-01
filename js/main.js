@@ -2,6 +2,27 @@
 // Replace with your actual Render backend URL
 const API_URL = 'https://backend-63o7.onrender.com';
 
+// ─── SECURITY HELPERS ───
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(String(value || ''));
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return '';
+    if (url.protocol === 'http:') url.protocol = 'https:';
+    return url.href;
+  } catch(_) {
+    return '';
+  }
+}
+
 // ─── LANGUAGE ───
 let lang = localStorage.getItem('lang') || 'gr';
 

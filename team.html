@@ -363,19 +363,22 @@
       try { galleryPhotos = await apiGet('/api/gallery?type=tattoo'); } catch(_) {}
       artists.forEach(function(a) {
         const card = document.createElement('div'); card.className = 'artist-card'; card.dataset.artistId = a._id; card.dataset.artistName = a.name;
-        const linkedGallery = galleryPhotos.filter(p => (p.artistId && p.artistId === a._id) || (p.artistName && p.artistName.toLowerCase() === a.name.toLowerCase())).map(p => ({ url: p.url, caption: p.caption || '' }));
-        const ownPhotos = a.photos || [];
+        const linkedGallery = galleryPhotos.filter(p => (p.artistId && p.artistId === a._id) || (p.artistName && p.artistName.toLowerCase() === a.name.toLowerCase())).map(p => ({ url: safeHttpsUrl(p.url), caption: p.caption || '' })).filter(p => p.url);
+        const ownPhotos = (a.photos || []).map(p => ({ ...p, url: safeHttpsUrl(p.url) })).filter(p => p.url);
         const allPhotos = ownPhotos.slice();
         linkedGallery.forEach(gp => { if (!allPhotos.some(op => op.url === gp.url)) allPhotos.push(gp); });
-        const coverUrl = (a.profilePhoto && a.profilePhoto.url) || (ownPhotos[0] && ownPhotos[0].url) || (linkedGallery[0] && linkedGallery[0].url) || 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=600&q=80';
+        const coverUrl = safeHttpsUrl((a.profilePhoto && a.profilePhoto.url) || (ownPhotos[0] && ownPhotos[0].url) || (linkedGallery[0] && linkedGallery[0].url) || 'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=600&q=80');
         const roleTxt = (a.role && (a.role[lang] || a.role.gr)) || '';
         const bioTxt  = (a.bio  && (a.bio[lang]  || a.bio.gr))  || '';
+        const artistName = escapeHtml(a.name);
+        const roleHtml = escapeHtml(roleTxt);
+        const bioHtml = escapeHtml(bioTxt);
         let portfolioBtn = '';
         if (allPhotos.length) {
           const artistJson = encodeURIComponent(JSON.stringify({ name: a.name, role: a.role, photos: allPhotos }));
-          portfolioBtn = '<button class="portfolio-btn" onclick="openLightbox(event,this)" data-artist="' + artistJson + '" data-gr="Δες τη δουλειά του/της" data-en="View Portfolio">Δες τη δουλειά του/της</button>';
+          portfolioBtn = '<button class="portfolio-btn" onclick="openLightbox(event,this)" data-artist="' + escapeHtml(artistJson) + '" data-gr="Δες τη δουλειά του/της" data-en="View Portfolio">Δες τη δουλειά του/της</button>';
         }
-        card.innerHTML = '<div class="artist-photo"><img src="' + coverUrl + '" alt="' + a.name + '" loading="lazy"></div><div class="artist-overlay"><div class="artist-name-tag">' + a.name + '</div><div class="artist-role-tag">' + roleTxt + '</div><div class="artist-bio-tag">' + bioTxt + '</div>' + portfolioBtn + '</div>';
+        card.innerHTML = '<div class="artist-photo"><img src="' + escapeHtml(coverUrl) + '" alt="' + artistName + '" loading="lazy"></div><div class="artist-overlay"><div class="artist-name-tag">' + artistName + '</div><div class="artist-role-tag">' + roleHtml + '</div><div class="artist-bio-tag">' + bioHtml + '</div>' + portfolioBtn + '</div>';
         card.addEventListener('click', function() { window.location.href = 'artist.html?id=' + a._id; });
         grid.appendChild(card);
       });
@@ -386,7 +389,7 @@
           if (match) { match.classList.add('highlighted'); match.scrollIntoView({ behavior:'smooth', block:'center' }); setTimeout(() => match.classList.remove('highlighted'), 3000); }
         }, 400);
       }
-    } catch(err) { grid.innerHTML = '<div class="no-artists" style="color:var(--red);">' + err.message + '</div>'; }
+    } catch(err) { grid.innerHTML = '<div class="no-artists" style="color:var(--red);">' + escapeHtml(err.message) + '</div>'; }
   }
 
   function openLightbox(e, btn) {
@@ -396,9 +399,11 @@
     document.getElementById('lbRole').textContent = (data.role && (data.role[lang] || data.role.gr)) || '';
     currentPhotos = data.photos;
     const lbGrid = document.getElementById('lbGrid'); lbGrid.innerHTML = '';
+    const artistName = escapeHtml(data.name);
     data.photos.forEach(function(p, i) {
       const wrap = document.createElement('div'); wrap.className = 'lb-grid-img';
-      wrap.innerHTML = '<img src="' + p.url + '" alt="' + data.name + '" loading="lazy">';
+      const photoUrl = safeHttpsUrl(p.url);
+      wrap.innerHTML = '<img src="' + escapeHtml(photoUrl) + '" alt="' + artistName + '" loading="lazy">';
       wrap.addEventListener('click', function() { openZoom(i); });
       lbGrid.appendChild(wrap);
     });
@@ -408,7 +413,7 @@
   function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
   function openZoom(idx) { zoomIdx = idx; renderZoom(); document.getElementById('lbZoom').classList.add('open'); }
   function closeZoom() { document.getElementById('lbZoom').classList.remove('open'); }
-  function renderZoom() { document.getElementById('lbZoomImg').src = currentPhotos[zoomIdx].url; }
+  function renderZoom() { document.getElementById('lbZoomImg').src = safeHttpsUrl(currentPhotos[zoomIdx].url); }
   function zoomNav(dir) { zoomIdx = (zoomIdx + dir + currentPhotos.length) % currentPhotos.length; renderZoom(); }
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeZoom(); closeLightbox(); } if (e.key === 'ArrowLeft') zoomNav(-1); if (e.key === 'ArrowRight') zoomNav(1); });
   document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
@@ -426,7 +431,7 @@
   emailInput.addEventListener('blur', function() { if (!this.value) return; this.classList.toggle('invalid', !isValidEmail(this.value)); this.classList.toggle('valid', isValidEmail(this.value)); });
   emailInput.addEventListener('input', function() { this.classList.remove('invalid'); this.classList.toggle('valid', isValidEmail(this.value)); });
   document.getElementById('fileInput').addEventListener('change', function() { Array.from(this.files).forEach(f => { if (selectedFiles.length < 5) selectedFiles.push(f); }); renderFiles(); this.value = ''; });
-  function renderFiles() { const list = document.getElementById('fileList'); list.innerHTML = ''; selectedFiles.forEach((f,i) => { const c = document.createElement('div'); c.className = 'file-chip'; c.innerHTML = '<span>' + f.name + ' <span style="color:var(--gray);font-size:0.8em;">(' + (f.size/1024).toFixed(0) + 'kb)</span></span><button type="button" onclick="removeFile(' + i + ')">✕</button>'; list.appendChild(c); }); }
+  function renderFiles() { const list = document.getElementById('fileList'); list.innerHTML = ''; selectedFiles.forEach((f,i) => { const c = document.createElement('div'); c.className = 'file-chip'; c.innerHTML = '<span>' + escapeHtml(f.name) + ' <span style="color:var(--gray);font-size:0.8em;">(' + (f.size/1024).toFixed(0) + 'kb)</span></span><button type="button" onclick="removeFile(' + i + ')">✕</button>'; list.appendChild(c); }); }
   function removeFile(i) { selectedFiles.splice(i,1); renderFiles(); }
   document.getElementById('bookingForm').addEventListener('submit', async function(e) {
     e.preventDefault();

@@ -326,8 +326,11 @@ const API = 'https://backend-63o7.onrender.com';
     }
     if (photos.length) {
       const img = document.getElementById('aboutImg');
-      img.src = photos[0].url;
-      img.alt = 'NR40 Athens Studio';
+      const url = safeHttpsUrl(photos[0].url);
+      if (url) {
+        img.src = url;
+        img.alt = 'NR40 Athens Studio';
+      }
     }
   } catch(_) {}
 })();
@@ -342,8 +345,10 @@ const API = 'https://backend-63o7.onrender.com';
     if (!toShow.length) { grid.innerHTML = ''; return; }
     grid.innerHTML = '';
     toShow.forEach(p => {
+      const url = safeHttpsUrl(p.url);
+      if (!url) return;
       const div = document.createElement('div'); div.className = 'studio-photo';
-      div.innerHTML = '<img src="' + p.url + '" alt="NR40 Studio" loading="lazy">';
+      div.innerHTML = '<img src="' + escapeHtml(url) + '" alt="NR40 Studio" loading="lazy">';
       grid.appendChild(div);
     });
   } catch(_) { grid.innerHTML = ''; }
@@ -366,12 +371,15 @@ const API = 'https://backend-63o7.onrender.com';
       const title = (ev.title && ev.title[lang]) || ev.title?.gr || ev.title || '';
       const desc  = (ev.description && ev.description[lang]) || ev.description?.gr || ev.description || '';
       const dateStr = ev.date ? new Date(ev.date).toLocaleDateString('el-GR', {weekday:'long',day:'numeric',month:'long'}) : '';
+      const imageUrl = safeHttpsUrl(ev.imageUrl);
+      const titleHtml = escapeHtml(title);
+      const descHtml = escapeHtml(desc);
       card.innerHTML =
-        (ev.imageUrl ? '<img class="event-card-img" src="' + ev.imageUrl + '" alt="' + title + '" loading="lazy">' : '<div class="event-card-img-placeholder">NO IMAGE</div>') +
+        (imageUrl ? '<img class="event-card-img" src="' + escapeHtml(imageUrl) + '" alt="' + titleHtml + '" loading="lazy">' : '<div class="event-card-img-placeholder">NO IMAGE</div>') +
         '<div class="event-card-body">' +
         (dateStr ? '<div class="event-date">' + dateStr + '</div>' : '') +
-        '<div class="event-title">' + title + '</div>' +
-        (desc ? '<div class="event-desc">' + desc + '</div>' : '') +
+        '<div class="event-title">' + titleHtml + '</div>' +
+        (descHtml ? '<div class="event-desc">' + descHtml + '</div>' : '') +
         '</div>';
       grid.appendChild(card);
     });
